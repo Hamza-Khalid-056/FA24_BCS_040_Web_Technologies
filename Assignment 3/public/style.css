@@ -1,0 +1,303 @@
+body {
+  max-width: 100%;
+}
+.navbar ul {
+  margin: 0px;
+  padding: 0px;
+}
+.navbar {
+  width: 100%;
+  padding: 4px 10px;
+  background-color: #231e1e;
+  color: #ffffff;
+}
+.sign-up {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+li {
+  list-style-type: none;
+}
+.logo img {
+  height: 50px;
+  width: auto;
+  display: block;
+}
+a {
+  text-decoration: none;
+}
+.sign-up {
+  text-height: 30px;
+}
+.strong {
+  font-weight: bold;
+}
+.text-color {
+  color: #de1e26;
+}
+.text-details {
+  font-size: 24px;
+  padding: 0 20px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+  text-align: center;
+  color: #de1e26;
+}
+.margins {
+  font-size: 24px;
+  padding: 0 20px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+  /* text-align: center; */
+  color: #de1e26;
+}
+.site-footer {
+  border-top: 1px solid #444;
+}
+
+.footer-heading {
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+.footer-links li {
+  margin-bottom: 16px;
+}
+
+.footer-links a {
+  color: #fff;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #de1e26;
+}
+
+.social-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #de1e26;
+  color: #231e1e;
+  font-size: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-icon:hover {
+  color: #de1e26;
+}
+
+.footer-bottom {
+  border-top: 1px solid #444;
+  font-size: 14px;
+}
+.red-line {
+  border: 0;
+  border-top: 2px solid #de1e26;
+  opacity: 1;
+  margin: 24px 0;
+}
+
+.navbar a {
+  color: white;
+}
+.dec {
+  list-style-type: disc;
+}
+.color-black {
+  color: #231e1e;
+  font-weight: 700;
+}
+/* ===== Task 1: CSS-only category filter (accent hue H = 280) ===== */
+:root {
+  --accent: hsl(280, 70%, 45%);
+}
+
+/* Radios stay in the DOM (keyboard + screen-reader accessible) but are visually hidden */
+.shop {
+  position: relative;
+}
+.filter-radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* Filter bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  background: #000;
+}
+.filter-bar label {
+  cursor: pointer;
+  color: #fff;
+  border: 2px solid #444;
+  border-radius: 999px;
+  padding: 0.4rem 1.1rem;
+  font-size: 0.9rem;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.filter-bar label:hover {
+  border-color: var(--accent);
+}
+
+/* Selected filter looks selected (accent colour) */
+#f-all:checked ~ .filter-bar label[for="f-all"],
+#f-wireless-mouse:checked ~ .filter-bar label[for="f-wireless-mouse"],
+#f-dual-mode-mouse:checked ~ .filter-bar label[for="f-dual-mode-mouse"],
+#f-wired-headset:checked ~ .filter-bar label[for="f-wired-headset"],
+#f-wireless-headset:checked ~ .filter-bar label[for="f-wireless-headset"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+/* Keyboard focus ring on the label of the focused radio */
+#f-all:focus-visible ~ .filter-bar label[for="f-all"],
+#f-wireless-mouse:focus-visible ~ .filter-bar label[for="f-wireless-mouse"],
+#f-dual-mode-mouse:focus-visible ~ .filter-bar label[for="f-dual-mode-mouse"],
+#f-wired-headset:focus-visible ~ .filter-bar label[for="f-wired-headset"],
+#f-wireless-headset:focus-visible ~ .filter-bar label[for="f-wireless-headset"] {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Filtering: hide every card whose data-category does not match.
+   display:none removes the card from the grid flow, so no empty gaps are left. */
+#f-wireless-mouse:checked ~ .product-section .product-item:not([data-category="wireless-mouse"]),
+#f-dual-mode-mouse:checked ~ .product-section .product-item:not([data-category="dual-mode-mouse"]),
+#f-wired-headset:checked ~ .product-section .product-item:not([data-category="wired-headset"]),
+#f-wireless-headset:checked ~ .product-section .product-item:not([data-category="wireless-headset"]) {
+  display: none;
+}
+
+/* ===== Task 2: product page layout (BP = 640px, sticky top = 70px) ===== */
+
+/* Mobile first (below 640px): one column, stacked image -> details -> description */
+.product-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "image"
+    "details"
+    "description";
+  gap: 1.5rem;
+}
+
+.product-image       { grid-area: image; }
+.product-details     { grid-area: details; }
+.product-description { grid-area: description; }
+
+.product-details {
+  background: #000;
+  border: 1px solid #333;
+  border-top: 3px solid var(--accent);
+  padding: 1.25rem;
+}
+
+.quantity-input {
+  max-width: 120px;
+}
+
+/* 640px and wider: image + details side by side, description full width underneath */
+@media (min-width: 640px) {
+  .product-layout {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "image       details"
+      "description description";
+  }
+
+  /* The image area is made tall enough that the sticky box has room to travel inside it */
+  .product-image {
+    min-height: 140vh;
+  }
+
+  /* Sticky details box: stays 70px below the top of the viewport.
+     align-self: start stops the grid from stretching it to the full row height
+     (a stretched box has no room left to move, so sticky would do nothing). */
+  .product-details {
+    position: sticky;
+    top: 70px;
+    align-self: start;
+  }
+}
+/* ===== Task 3: search box, sort button, Premium label, empty message ===== */
+.tools-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-input {
+  flex: 1 1 220px;
+  max-width: 360px;
+  background: #111;
+  color: #fff;
+  border: 2px solid #444;
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+}
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.sort-btn {
+  background: transparent;
+  color: #fff;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  cursor: pointer;
+}
+.sort-btn:hover {
+  background: var(--accent);
+}
+
+/* Cards hidden by the search (the category filter hides cards with its own rules) */
+.search-hidden {
+  display: none;
+}
+
+/* Hidden attribute must win over Bootstrap's display:flex on .row */
+.product-grid[hidden],
+.no-results[hidden] {
+  display: none !important;
+}
+
+.no-results {
+  text-align: center;
+  color: #fff;
+  font-size: 1.25rem;
+  padding: 3rem 1rem;
+}
+
+/* Premium label added by script.js (.card is already position: relative in Bootstrap) */
+.premium-badge {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 0.25rem;
+}
