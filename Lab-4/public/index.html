@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lab 4 - Products from API</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 24px 16px;
+        background: #000;
+        color: #fff;
+        font-family: system-ui, Arial, sans-serif;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      h1 {
+        color: #de1e26;
+        font-size: 24px;
+      }
+      #status {
+        color: #aaa;
+        font-style: italic;
+      }
+      #status.error {
+        color: #de1e26;
+        font-style: normal;
+        font-weight: 600;
+      }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      li {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 16px;
+        margin-bottom: 8px;
+        background: #231e1e;
+        border-left: 3px solid #de1e26;
+      }
+      .name {
+        font-weight: 600;
+      }
+      .meta {
+        color: #aaa;
+        font-size: 13px;
+        margin-top: 4px;
+        text-transform: capitalize;
+      }
+      .price {
+        font-weight: 700;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Products (from /api/products)</h1>
+      <p id="status">Loading...</p>
+      <ul id="list"></ul>
+    </main>
+
+    <script>
+      const statusEl = document.getElementById("status");
+      const listEl = document.getElementById("list");
+
+      async function loadProducts() {
+        try {
+          const res = await fetch("/api/products");
+          if (!res.ok) throw new Error("Server responded with " + res.status);
+          const products = await res.json();
+
+          statusEl.textContent = products.length + " products loaded";
+          products.forEach((p) => {
+            const li = document.createElement("li");
+
+            const left = document.createElement("div");
+            const name = document.createElement("div");
+            name.className = "name";
+            name.textContent = p.name;
+            const meta = document.createElement("div");
+            meta.className = "meta";
+            meta.textContent = p.category;
+            left.append(name, meta);
+
+            const price = document.createElement("div");
+            price.className = "price";
+            price.textContent = "Rs." + p.price.toLocaleString("en-US");
+
+            li.append(left, price);
+            listEl.appendChild(li);
+          });
+        } catch (err) {
+          statusEl.textContent =
+            "Could not load products: " +
+            err.message +
+            ". Is the server running?";
+          statusEl.className = "error";
+        }
+      }
+
+      loadProducts();
+    </script>
+  </body>
+</html>
