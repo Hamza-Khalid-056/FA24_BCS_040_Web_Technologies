@@ -1,26 +1,11 @@
-# Assignment 3 - Making It Interactive
+Author: Hamza (FA24-BCS-040), BS Computer Science, COMSATS University Islamabad, Lahore Campus
 
-**Same reference site as Assignment 2:** Bloody Gaming Store.
+Site Name: Bloody Gaming Store
+Site URL: https://bloodygaming.pk/
+A static, responsive e-commerce front end modeled on the Bloody Gaming Store. It has a home page that lists gaming gear and a product detail page, built with HTML, CSS,Js and Bootstrap.
 
-## Features
-- Add to Cart on every product card and on the product page; header badge shows the live item count
-- `cart.html`: list, quantity +/-, remove, running total (rendered with `map` / `filter` / `reduce`)
-- Checkout form (name, email, phone, address) validated with regular expressions; invalid input blocks submission
-- Products loaded from `products.json` with the Fetch API; home grid and product page are built from that data
-
-## Files
-| File | Purpose |
-|---|---|
-| `index.html`, `products.html`, `cart.html` | Pages |
-| `products.json` | Product data |
-| `js/cart.js` | Cart state, add/update/remove, totals |
-| `js/nav.js` | Hamburger menu, cart badge, toast |
-| `js/shop.js` | Fetch + render product grid and product page |
-| `js/validate.js` | Regex validators for the checkout form |
-| `js/cart-page.js` | Cart page rendering and checkout submit |
-| `style.css` | Styles (header/footer responsive code from Assignment 2) |
-
-## How to run
-`fetch()` does not work from `file://`. Serve the folder with a local server, for example the
-**Live Server** extension in VS Code, or run `npx serve .` / `python -m http.server` in this folder.
-Images are loaded from `../Material_For_Website/`, so keep that folder next to `assignment-3/`.
+![cart size](image.png)
+![Add to Cart button](image-1.png)
+![Cart Page](image-2.png)
+![editable product quantity](image-3.png)
+![Checkout](image-4.png)
