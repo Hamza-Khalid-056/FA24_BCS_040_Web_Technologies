@@ -1,0 +1,70 @@
+[
+  {
+    "id": "SG5",
+    "name": "SG5 Wireless Gaming Mouse",
+    "price": 8700,
+    "category": "mouse",
+    "color": "Black",
+    "image": "../Material_For_Website/SG5-wireless-Gaming-mouse.png",
+    "description": "The SG5 wireless gaming mouse is designed for precision and comfort, featuring customizable buttons, adjustable DPI settings, and a sleek ergonomic design. It offers a seamless gaming experience with its responsive sensor and long-lasting battery life.",
+    "features": [
+      "Wavelink Connectivity",
+      "Dual Mode Connectivity",
+      "Alpha Sensor 20000 CPI",
+      "Wireless Charging Dock",
+      "RapidSnap Rebound Technology",
+      "6-Level Adjustable CPI",
+      "Dual Rebound Click Spring Flaps",
+      "Relocated CPI Button for Better Gaming",
+      "Dual Function Extension Dock",
+      "TrueTap Response",
+      "Wireless M-Esport Editor",
+      "Anti-Slip Grip Tape"
+    ]
+  },
+  {
+    "id": "R77",
+    "name": "R77 Ultra Dock Dual Mode Wireless Gaming Mouse",
+    "price": 7700,
+    "category": "mouse",
+    "color": "Black",
+    "image": "../Material_For_Website/R77-Ultra-Dock-Dual-Mode-Wireless-Gaming-Mouse.png",
+    "features": ["Dual Mode Wireless", "Ultra Dock"]
+  },
+  {
+    "id": "R80",
+    "name": "R80 Plus 2.4G Wireless Gaming Mouse",
+    "price": 6500,
+    "category": "mouse",
+    "color": "Black",
+    "image": "../Material_For_Website/R80-Plus-2.4G-Wireless-Gaming-Mouse.png",
+    "features": ["2.4G Wireless"]
+  },
+  {
+    "id": "R73",
+    "name": "R73 Pro Dual Mode Wireless Gaming Mouse",
+    "price": 9700,
+    "category": "mouse",
+    "color": "Black",
+    "image": "../Material_For_Website/R73-Pro-Dual-Mode-Wireless-Gaming-Mouse.png",
+    "features": ["Dual Mode Wireless"]
+  },
+  {
+    "id": "G260",
+    "name": "G260 Virtual 7.1 Surround Sound USB Gaming Headset",
+    "price": 5500,
+    "category": "headphone",
+    "color": "Black",
+    "image": "../Material_For_Website/G260-Virtual-7.1-Surround-Sound-USB-Gaming-Headset.png",
+    "features": ["Virtual 7.1 Surround Sound", "USB Connection"]
+  },
+  {
+    "id": "MR720",
+    "name": "MR720 Naraka RGB Gaming Wireless Headset",
+    "price": 7200,
+    "category": "headphone",
+    "color": "Black",
+    "image": "../Material_For_Website/MR720-Naraka-RGB-Gaming-Wireless-Headset.png",
+    "features": ["Naraka Edition", "RGB Lighting", "Wireless"]
+  }
+]
