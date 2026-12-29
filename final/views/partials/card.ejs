@@ -1,0 +1,11 @@
+<article class="col">
+  <a href="/products/<%= product._id %>" class="text-decoration-none">
+    <div class="card product-card">
+      <img src="<%= product.image %>" class="card-img-top img-fluid" alt="<%= product.name %>">
+      <div class="card-body px-0">
+        <h6 class="card-title text-truncate"><%= product.name %></h6>
+        <p class="card-text fw-bold">Rs.<%= product.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></p>
+      </div>
+    </div>
+  </a>
+</article>
