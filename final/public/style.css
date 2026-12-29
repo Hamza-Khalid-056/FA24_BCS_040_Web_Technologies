@@ -168,3 +168,18 @@ a {
     display: flex;
   }
 }
+
+/* Flash messages */
+.flash {
+  margin: 0;
+  padding: 10px 16px;
+  text-align: center;
+  font-weight: bold;
+  color: #ffffff;
+}
+.flash-success {
+  background-color: #1e7a3c;
+}
+.flash-error {
+  background-color: #de1e26;
+}

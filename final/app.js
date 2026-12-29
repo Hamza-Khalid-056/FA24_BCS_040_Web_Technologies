@@ -1,6 +1,10 @@
 require("dotenv").config();
 const express = require("express");
 const path = require("path");
+const session = require("express-session");
+const flash = require("connect-flash");
+const locals = require("./middleware/locals");
+const cartRoutes = require("./routes/cart");
 const connectDB = require("./db");
 const shopRoutes = require("./routes/shop");
 
@@ -11,7 +15,20 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "public")));
 
+app.use(express.urlencoded({ extended: false }));
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: { httpOnly: true, sameSite: "lax", maxAge: 60 * 60 * 1000 },
+  })
+);
+app.use(flash());
+app.use(locals);
+
 app.use("/", shopRoutes);
+app.use("/cart", cartRoutes);
 
 // Unknown URLs
 app.use((req, res) => {

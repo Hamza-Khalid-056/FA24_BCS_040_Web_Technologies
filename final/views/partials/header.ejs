@@ -49,3 +49,11 @@
           </ul>
       </nav>
     </header>
+    <% if (typeof flash !== "undefined") { %>
+      <% flash.success.forEach((message) => { %>
+        <p class="flash flash-success" role="status"><%= message %></p>
+      <% }) %>
+      <% flash.error.forEach((message) => { %>
+        <p class="flash flash-error" role="alert"><%= message %></p>
+      <% }) %>
+    <% } %>

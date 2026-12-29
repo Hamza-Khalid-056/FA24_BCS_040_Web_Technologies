@@ -27,9 +27,11 @@
               <span class="rounded-circle border border-2 border-white bg-white p-3" title="Black"></span>
             </div>
 
-            <button type="button" class="btn bg-white color-black rounded-0 text-uppercase w-100 py-3 mb-4">
-              Add to cart
-            </button>
+            <form action="/cart/add/<%= product._id %>" method="POST" class="mb-4">
+              <label for="quantity" class="small mb-1">Quantity</label>
+              <input id="quantity" name="quantity" type="number" min="1" value="1" class="form-control rounded-0 mb-3" />
+              <button type="submit" class="btn bg-white color-black rounded-0 text-uppercase w-100 py-3" <%= product.stock > 0 ? "" : "disabled" %>>Add to cart</button>
+            </form>
 
             <details class="border-top pt-3" open>
               <summary class="fw-semibold">Product Details</summary>
