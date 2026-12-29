@@ -183,3 +183,31 @@ a {
 .flash-error {
   background-color: #de1e26;
 }
+
+/* Cart page */
+.cart-scroll {
+  overflow-x: auto;
+}
+.cart-table {
+  width: 100%;
+  min-width: 600px;
+  text-align: left;
+}
+.cart-table th,
+.cart-table td {
+  padding: 10px;
+  border-bottom: 1px solid #444;
+}
+.cart-table img {
+  width: 80px;
+  height: auto;
+}
+.cart-summary {
+  max-width: 360px;
+  margin: 24px 0 0 auto;
+}
+.cart-summary p {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}

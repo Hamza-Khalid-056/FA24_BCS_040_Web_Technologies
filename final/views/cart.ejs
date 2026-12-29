@@ -1,0 +1,41 @@
+<%- include('partials/header') %>
+<% const money = (n) => "Rs." + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); %>
+<main class="container-fluid px-3 py-4">
+  <h1 class="text-color margins">Your Cart</h1>
+
+  <% if (items.length === 0) { %>
+    <div class="text-center py-5">
+      <p class="fs-4">Your cart is empty</p>
+      <a href="/" class="text-color fw-bold">Back to shop</a>
+    </div>
+  <% } else { %>
+    <div class="cart-scroll">
+      <table class="cart-table">
+        <thead>
+          <tr><th>Image</th><th>Name</th><th>Price</th><th>Quantity</th><th>Line total</th></tr>
+        </thead>
+        <tbody>
+          <% items.forEach(({ product, qty, lineTotal }) => { %>
+            <tr>
+              <td><img src="<%= product.image %>" alt="<%= product.name %>"></td>
+              <td><%= product.name %></td>
+              <td><%= money(product.price) %></td>
+              <td><%= qty %></td>
+              <td><%= money(lineTotal) %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cart-summary">
+      <p><span>Subtotal</span><span><%= money(subtotal) %></span></p>
+      <p><span>Shipping</span><span><%= shipping === 0 ? "Free" : money(shipping) %></span></p>
+      <p class="fw-bold fs-5"><span>Grand total</span><span><%= money(total) %></span></p>
+      <% if (remaining > 0) { %>
+        <p class="text-color">Add <%= money(remaining) %> more for free shipping</p>
+      <% } %>
+    </div>
+  <% } %>
+</main>
+<%- include('partials/footer') %>
