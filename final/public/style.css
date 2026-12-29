@@ -211,3 +211,10 @@ a {
   justify-content: space-between;
   gap: 16px;
 }
+.cart-update {
+  display: flex;
+  gap: 8px;
+}
+.cart-update input {
+  width: 80px;
+}

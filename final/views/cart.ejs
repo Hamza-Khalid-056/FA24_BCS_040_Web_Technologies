@@ -12,7 +12,7 @@
     <div class="cart-scroll">
       <table class="cart-table">
         <thead>
-          <tr><th>Image</th><th>Name</th><th>Price</th><th>Quantity</th><th>Line total</th></tr>
+          <tr><th>Image</th><th>Name</th><th>Price</th><th>Quantity</th><th>Line total</th><th></th></tr>
         </thead>
         <tbody>
           <% items.forEach(({ product, qty, lineTotal }) => { %>
@@ -20,13 +20,27 @@
               <td><img src="<%= product.image %>" alt="<%= product.name %>"></td>
               <td><%= product.name %></td>
               <td><%= money(product.price) %></td>
-              <td><%= qty %></td>
+              <td>
+                <form action="/cart/update/<%= product._id %>" method="POST" class="cart-update">
+                  <input type="number" name="quantity" value="<%= qty %>" class="form-control rounded-0" aria-label="Quantity" required />
+                  <button type="submit" class="btn bg-white color-black rounded-0">Update</button>
+                </form>
+              </td>
               <td><%= money(lineTotal) %></td>
+              <td>
+                <form action="/cart/remove/<%= product._id %>" method="POST">
+                  <button type="submit" class="btn text-color rounded-0">Remove</button>
+                </form>
+              </td>
             </tr>
           <% }) %>
         </tbody>
       </table>
     </div>
+
+    <form action="/cart/clear" method="POST" class="mt-3">
+      <button type="submit" class="btn bg-white color-black rounded-0 text-uppercase">Clear cart</button>
+    </form>
 
     <div class="cart-summary">
       <p><span>Subtotal</span><span><%= money(subtotal) %></span></p>
