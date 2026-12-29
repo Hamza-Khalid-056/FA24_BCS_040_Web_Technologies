@@ -232,3 +232,8 @@ a {
   font-weight: bold;
   text-align: center;
 }
+
+/* Keep card text in the card's own colour, not link blue */
+.product-card > a {
+  color: inherit;
+}
