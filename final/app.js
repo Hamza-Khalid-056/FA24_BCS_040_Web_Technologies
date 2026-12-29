@@ -4,6 +4,7 @@ const path = require("path");
 const session = require("express-session");
 const flash = require("connect-flash");
 const locals = require("./middleware/locals");
+const requestLogger = require("./middleware/requestLogger");
 const cartRoutes = require("./routes/cart");
 const connectDB = require("./db");
 const shopRoutes = require("./routes/shop");
@@ -13,6 +14,7 @@ const PORT = process.env.PORT || 3000;
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
+app.use(requestLogger); // first, so every request is timed
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use(express.urlencoded({ extended: false }));

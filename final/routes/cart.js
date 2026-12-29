@@ -22,6 +22,7 @@ router.get("/", async (req, res, next) => {
     // drop products that were deleted from the database
     if (items.length < cart.length) {
       req.session.cart = items.map((item) => ({ productId: item.product.id, qty: item.qty }));
+      res.locals.cartCount = items.reduce((sum, item) => sum + item.qty, 0);
       // add to res.locals so it shows on this page, not the next one
       res.locals.flash.error.push("A product in your cart is no longer available and was removed");
     }

@@ -218,3 +218,17 @@ a {
 .cart-update input {
   width: 80px;
 }
+
+/* Cart count badge */
+.cart-badge {
+  display: inline-block;
+  min-width: 18px;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background-color: #de1e26;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+}
